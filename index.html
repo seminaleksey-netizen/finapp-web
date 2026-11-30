@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a84ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Финансы" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <title>Финансы</title>
+</head>
+<body>
+  <header class="topbar">
+    <button id="prevMonth" aria-label="Предыдущий месяц">‹</button>
+    <h1 id="monthTitle">—</h1>
+    <button id="nextMonth" aria-label="Следующий месяц">›</button>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="dashboard" class="active">Сводка</button>
+    <button data-tab="transactions">Операции</button>
+    <button data-tab="categories">Категории</button>
+    <button data-tab="data">Данные</button>
+  </nav>
+
+  <main id="view"></main>
+
+  <button id="fab" aria-label="Добавить операцию">+</button>
+
+  <dialog id="addDialog">
+    <form id="addForm" method="dialog">
+      <h2>Новая операция</h2>
+      <label>Тип
+        <select name="kind" required>
+          <option value="expense">Расход</option>
+          <option value="income">Доход</option>
+        </select>
+      </label>
+      <label>Сумма
+        <input name="amount" inputmode="decimal" required placeholder="0,00" />
+      </label>
+      <label>Дата
+        <input name="date" type="date" required />
+      </label>
+      <label>Оплата
+        <select name="payment" required>
+          <option value="card">Карта</option>
+          <option value="cash">Наличные</option>
+        </select>
+      </label>
+      <label>Категория
+        <select name="category" id="categorySelect" required></select>
+      </label>
+      <label>Примечание
+        <input name="note" />
+      </label>
+      <menu>
+        <button value="cancel" formnovalidate>Отмена</button>
+        <button value="save" id="saveBtn">Сохранить</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/xlsx-import.js"></script>
+  <script src="js/xlsx-export.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
