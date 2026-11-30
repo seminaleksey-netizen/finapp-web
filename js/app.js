@@ -74,6 +74,12 @@ function render() {
   else if (activeTab === 'transactions') v.innerHTML = renderTransactions();
   else if (activeTab === 'categories') v.innerHTML = renderCategories();
   else v.innerHTML = renderData();
+
+  // перезапуск анимации появления
+  v.style.animation = 'none';
+  void v.offsetWidth;
+  v.style.animation = '';
+
   bindViewEvents();
 }
 
